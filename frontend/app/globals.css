@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+:root {
+  /* Midnight Synthesis Theme - RGB Values for compatibility */
+  --bg-primary: 2, 6, 23;
+  /* Slate 950 */
+  --bg-secondary: 15, 23, 42;
+  /* Slate 900 */
+  --bg-tertiary: 30, 41, 59;
+  /* Slate 800 */
+
+  --text-primary: 248, 250, 252;
+  /* Slate 50 */
+  --text-secondary: 148, 163, 184;
+  /* Slate 400 */
+  --text-tertiary: 100, 116, 139;
+  /* Slate 500 */
+
+  --accent-primary: 99, 102, 241;
+  /* Indigo 500 */
+  --accent-glow: 79, 70, 229;
+  /* Indigo 600 */
+
+  --glass-border: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--text-primary));
+  background-color: rgb(var(--bg-primary));
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(var(--accent-primary), 0.15), transparent 50%),
+    radial-gradient(circle at 0% 0%, rgba(var(--bg-tertiary), 0.5), transparent 50%),
+    radial-gradient(circle at 100% 0%, rgba(var(--bg-tertiary), 0.5), transparent 50%);
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .glass-panel {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    @apply backdrop-blur-xl shadow-2xl;
+  }
+
+  .glass-card {
+    background-color: rgba(30, 41, 59, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    @apply backdrop-blur-md transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    background-color: rgba(30, 41, 59, 0.6);
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 30px -10px rgba(99, 102, 241, 0.3);
+  }
+
+  .glass-button {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    @apply text-white transition-all duration-200 backdrop-blur-sm;
+  }
+
+  .glass-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
